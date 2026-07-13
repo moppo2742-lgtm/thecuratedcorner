@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 33% 98%;
+    --foreground: 24 18% 9%;
+
+    --muted: 36 20% 94%;
+    --muted-foreground: 25 8% 42%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 24 18% 9%;
+
+    --border: 30 16% 88%;
+    --input: 30 16% 88%;
+    --ring: 12 72% 60%;
+
+    --primary: 12 72% 60%;
+    --primary-foreground: 40 33% 98%;
+
+    --accent: 288 32% 42%;
+    --accent-foreground: 40 33% 98%;
+
+    --gold: 38 52% 55%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 24 16% 6%;
+    --foreground: 40 20% 94%;
+
+    --muted: 24 12% 14%;
+    --muted-foreground: 30 10% 62%;
+
+    --card: 24 14% 9%;
+    --card-foreground: 40 20% 94%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 20%;
+    --ring: 12 74% 62%;
+
+    --primary: 12 78% 63%;
+    --primary-foreground: 24 16% 6%;
+
+    --accent: 288 40% 66%;
+    --accent-foreground: 24 16% 6%;
+
+    --gold: 38 58% 62%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    @apply bg-primary/25;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    @apply px-5 sm:px-8 lg:px-12;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-gold bg-clip-text text-transparent;
+  }
+
+  .glass {
+    @apply border border-white/15 bg-white/60 backdrop-blur-xl dark:border-white/10 dark:bg-white/5;
+  }
+
+  .glass-strong {
+    @apply border border-white/20 bg-white/80 backdrop-blur-2xl dark:border-white/10 dark:bg-white/[0.07];
+  }
+
+  .grid-mask {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 100%);
+  }
+}
+
+/* Animated marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 32s) linear infinite;
+}
+
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
