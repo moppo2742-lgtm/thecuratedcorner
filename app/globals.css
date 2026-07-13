@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: #f5f2eb;
+  color: #171713;
+  font-family: var(--font-manrope), sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #b77b61;
+  color: #fff;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+  outline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 2px solid #b77b61;
+  outline-offset: 4px;
+}
+
+.section-shell {
+  padding-block: 7rem;
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(40, 38, 32, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(40, 38, 32, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.map-pattern {
+  background-image:
+    radial-gradient(circle at 20% 35%, transparent 0 13%, rgba(255, 255, 255, 0.15) 13.2% 13.5%, transparent 13.7%),
+    radial-gradient(circle at 72% 50%, transparent 0 18%, rgba(255, 255, 255, 0.12) 18.2% 18.5%, transparent 18.7%),
+    linear-gradient(32deg, transparent 46%, rgba(255, 255, 255, 0.12) 46.5% 47%, transparent 47.5%),
+    linear-gradient(-28deg, transparent 53%, rgba(255, 255, 255, 0.08) 53.5% 54%, transparent 54.5%);
+  background-size: 100% 100%;
+}
+
+.button-shine {
+  position: relative;
+}
+
+.button-shine::after {
+  position: absolute;
+  inset-block: -50%;
+  left: -30%;
+  width: 18%;
+  content: "";
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-18deg);
+}
+
+.button-shine:hover::after {
+  animation: shine 1s ease;
+}
+
+.link-underline {
+  position: relative;
+  padding-block: 0.4rem;
+}
+
+.link-underline::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: 0;
+  height: 1px;
+  content: "";
+  background: currentColor;
+  transition: width 300ms ease;
+}
+
+.link-underline:hover::after {
+  right: auto;
+  left: 0;
+  width: 100%;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.input-premium {
+  width: 100%;
+  border: 1px solid rgba(23, 23, 19, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 1rem 1.1rem;
+  color: #171713;
+  font-size: 0.82rem;
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.input-premium::placeholder {
+  color: rgba(23, 23, 19, 0.38);
+}
+
+.input-premium:focus {
+  border-color: rgba(183, 123, 97, 0.65);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(183, 123, 97, 0.08);
+}
+
+.dark .input-premium {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.dark .input-premium::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.dark .input-premium:focus {
+  border-color: rgba(183, 123, 97, 0.7);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.dark .input-premium option {
+  background: #20201c;
+}
+
+.legal-copy h2 {
+  margin-bottom: 0.65rem;
+  color: #171713;
+  font-family: var(--font-cormorant), serif;
+  font-size: 1.85rem;
+  line-height: 1;
+}
+
+.legal-copy a {
+  color: #b77b61;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dark .legal-copy h2 {
+  color: #fff;
+}
+
+.service-card::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.5), transparent 45%);
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.service-card:hover::before {
+  opacity: 1;
+}
+
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 999px;
+  background: #171713;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transform: translateY(-180%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (min-width: 640px) {
+  .section-shell {
+    padding-block: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
